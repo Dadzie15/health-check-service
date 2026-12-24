@@ -6,10 +6,13 @@ import { startChecks } from "./health/scheduler.js";
 
 const config = loadConfigOrExit();
 
-createApp().listen(config.port, (error) => {
+// One store for both: the checks write the results and /health reads them.
+const store = createHealthStore(config.endpoints);
+
+createApp(store).listen(config.port, (error) => {
   if (error) throw error;
   console.log(`Health check service is running on http://localhost:${config.port}`);
-  startChecks(config, createHealthStore(config.endpoints));
+  startChecks(config, store);
 });
 
 // Stops the app with a plain message when the settings are wrong.

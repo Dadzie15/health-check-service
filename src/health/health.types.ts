@@ -32,3 +32,12 @@ export type StatusChange = {
   newStatus: Status;
   reason: ErrorReason | "check_passed";
 };
+
+export type OverallStatus = "UP" | "DEGRADED" | "DOWN" | "UNKNOWN";
+
+// The whole /health report. The field names match SRS Section 4.1.
+export type HealthReport = {
+  status: OverallStatus;
+  generated_at: string;
+  endpoints: EndpointRecord[];
+};
