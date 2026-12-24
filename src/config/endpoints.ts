@@ -36,6 +36,8 @@ export function loadConfig(env: Env): Config {
     // Never put the value in the message: a URL can contain a password.
     if (value !== "" && !isWebAddress(value)) {
       problems.push(`${setting} is not valid. Use a full address that starts with http:// or https://.`);
+    } else if (value !== "" && hasLogin(value)) {
+      problems.push(`${setting} must not contain a user name or password. Remove them from the address.`);
     }
     return value;
   }
@@ -72,4 +74,10 @@ export function loadConfig(env: Env): Config {
 function isWebAddress(value: string): boolean {
   // The URL class also accepts "http:localhost", so check for the "//" too.
   return /^https?:\/\//i.test(value) && URL.canParse(value);
+}
+
+// Node's fetch refuses addresses like http://user:pass@host.
+function hasLogin(value: string): boolean {
+  const { username, password } = new URL(value);
+  return username !== "" || password !== "";
 }

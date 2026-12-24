@@ -67,6 +67,15 @@ test.each(["not-a-url", "http://", "http:localhost", "localhost:3002", "ftp://lo
   },
 );
 
+test.each(["http://user:my-password@private-host", "https://user@private-host", "http://:my-password@private-host"])(
+  "an address with a user name or password is refused and not shown: %s",
+  (value) => {
+    expect(problemsWith({ SERVICE_B_URL: value })).toEqual([
+      "SERVICE_B_URL must not contain a user name or password. Remove them from the address.",
+    ]);
+  },
+);
+
 test.each(["10s", "-5", "1.5", "abc", "0", "1e3"])("the number %s is refused", (value) => {
   expect(problemsWith({ PORT: value, CHECK_INTERVAL_MS: value, REQUEST_TIMEOUT_MS: value })).toEqual([
     "PORT is not valid. Use a whole number from 1 to 65535.",
