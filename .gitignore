@@ -1,0 +1,12 @@
+# Installed packages (npm install puts them back)
+node_modules/
+
+# Real settings stay on your own computer; .env.example is the shared copy
+.env
+.env.*
+!.env.example
+
+# Logs, test reports and computer clutter
+*.log
+coverage/
+.DS_Store
