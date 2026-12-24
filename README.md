@@ -2,7 +2,7 @@
 
 A small service that checks three web endpoints again and again, and reports which ones are working at one address: `GET /health`.
 
-> **Status:** the three sample services, the settings and the health checker work, and the checker logs when a service goes up or down. The `/health` report is not built yet.
+> **Status:** the three sample services, the settings, the health checker and the `/health` report work. The checker also logs when a service goes up or down.
 
 The full plan is in [docs/SRS.md](docs/SRS.md).
 
@@ -32,6 +32,21 @@ npm run service:c
 
 Each one prints its address, for example `http://localhost:3001/health`. Press `Ctrl + C` in a terminal to stop that service. The other two keep running.
 
+## See the report
+
+With the service running, open <http://localhost:4000/health>. It shows one overall status, and the status and metrics of each service.
+
+| Overall status | Meaning |
+|---|---|
+| `UP` | All three services are up |
+| `DEGRADED` | One or two services are down |
+| `DOWN` | All three services are down |
+| `UNKNOWN` | No service is known to be down, but at least one has not been checked enough yet |
+
+The page answers HTTP 200 even when a service is down. The HTTP code only says that the health check service itself is running, so read the `status` field to see how the three services are doing.
+
+Opening the page does not start a check. It shows the latest saved results, so it stays fast even when every service is down.
+
 ## Commands
 
 | Command | What it does |
@@ -57,7 +72,7 @@ The settings live in a file called `.env`, which is never uploaded to GitHub. [.
 
 Each address must start with `http://` or `https://`, and must not contain a user name or password. If a setting is wrong, the app refuses to start and lists every problem.
 
-All settings are read and checked at startup. The health checker uses them, but the `/health` report is not built yet.
+All settings are read and checked at startup. The health checker uses them.
 
 ## Folders
 
