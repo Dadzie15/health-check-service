@@ -1,9 +1,21 @@
 import "dotenv/config";
 import { createApp } from "./app.js";
+import { ConfigError, loadConfig } from "./config/endpoints.js";
 
-const port = Number(process.env.PORT ?? 4000);
+const config = loadConfigOrExit();
 
-createApp().listen(port, (error) => {
+createApp().listen(config.port, (error) => {
   if (error) throw error;
-  console.log(`Health check service is running on http://localhost:${port}`);
+  console.log(`Health check service is running on http://localhost:${config.port}`);
 });
+
+// Stops the app with a plain message when the settings are wrong.
+function loadConfigOrExit() {
+  try {
+    return loadConfig(process.env);
+  } catch (error) {
+    if (!(error instanceof ConfigError)) throw error;
+    console.error(`The app did not start. Fix these settings:\n${error.message}`);
+    process.exit(1);
+  }
+}
