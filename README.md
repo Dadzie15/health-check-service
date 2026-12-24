@@ -2,7 +2,7 @@
 
 A small service that checks three web endpoints again and again, and reports which ones are working at one address: `GET /health`.
 
-> **Status:** the project is set up and the three sample services work, but the checker and the `/health` report are not built yet.
+> **Status:** the project is set up, the three sample services work and the settings are checked at startup, but the checker and the `/health` report are not built yet.
 
 The full plan is in [docs/SRS.md](docs/SRS.md).
 
@@ -48,14 +48,16 @@ Each one prints its address, for example `http://localhost:3001/health`. Press `
 
 The settings live in a file called `.env`, which is never uploaded to GitHub. [.env.example](.env.example) lists them with safe example values.
 
-| Setting | Meaning |
-|---|---|
-| `PORT` | The port this service runs on |
-| `CHECK_INTERVAL_MS` | Time between checks (10000 = 10 seconds) |
-| `REQUEST_TIMEOUT_MS` | Longest wait for a reply (3000 = 3 seconds) |
-| `SERVICE_A_NAME`, `SERVICE_A_URL` | Name and address of the first endpoint; B and C work the same way |
+| Setting | Meaning | Required? |
+|---|---|---|
+| `PORT` | The port this service runs on | No, the default is 4000 |
+| `CHECK_INTERVAL_MS` | Time between checks (10000 = 10 seconds) | No, the default is 10000 |
+| `REQUEST_TIMEOUT_MS` | Longest wait for a reply (3000 = 3 seconds) | No, the default is 3000 |
+| `SERVICE_A_NAME`, `SERVICE_A_URL` | Name and address of the first endpoint; B and C work the same way | Yes, for A, B and C |
 
-Only `PORT` is used so far. The others are ready for the checker.
+Each address must start with `http://` or `https://`. If a setting is wrong, the app refuses to start and lists every problem.
+
+All settings are read and checked at startup. The health checker will use them next.
 
 ## Folders
 
