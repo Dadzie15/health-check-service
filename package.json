@@ -10,6 +10,9 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
+    "service:a": "tsx sample-services/service-a.ts",
+    "service:b": "tsx sample-services/service-b.ts",
+    "service:c": "tsx sample-services/service-c.ts",
     "typecheck": "tsc",
     "test": "vitest run"
   },
