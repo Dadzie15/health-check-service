@@ -1,12 +1,15 @@
 import "dotenv/config";
 import { createApp } from "./app.js";
 import { ConfigError, loadConfig } from "./config/endpoints.js";
+import { createHealthStore } from "./health/health-store.js";
+import { startChecks } from "./health/scheduler.js";
 
 const config = loadConfigOrExit();
 
 createApp().listen(config.port, (error) => {
   if (error) throw error;
   console.log(`Health check service is running on http://localhost:${config.port}`);
+  startChecks(config, createHealthStore(config.endpoints));
 });
 
 // Stops the app with a plain message when the settings are wrong.

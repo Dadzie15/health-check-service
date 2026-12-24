@@ -2,7 +2,7 @@
 
 A small service that checks three web endpoints again and again, and reports which ones are working at one address: `GET /health`.
 
-> **Status:** the project is set up, the three sample services work and the settings are checked at startup, but the checker and the `/health` report are not built yet.
+> **Status:** the three sample services, the settings and the health checker work, and the checker logs when a service goes up or down. The `/health` report is not built yet.
 
 The full plan is in [docs/SRS.md](docs/SRS.md).
 
@@ -55,9 +55,9 @@ The settings live in a file called `.env`, which is never uploaded to GitHub. [.
 | `REQUEST_TIMEOUT_MS` | Longest wait for a reply (3000 = 3 seconds) | No, the default is 3000 |
 | `SERVICE_A_NAME`, `SERVICE_A_URL` | Name and address of the first endpoint; B and C work the same way | Yes, for A, B and C |
 
-Each address must start with `http://` or `https://`. If a setting is wrong, the app refuses to start and lists every problem.
+Each address must start with `http://` or `https://`, and must not contain a user name or password. If a setting is wrong, the app refuses to start and lists every problem.
 
-All settings are read and checked at startup. The health checker will use them next.
+All settings are read and checked at startup. The health checker uses them, but the `/health` report is not built yet.
 
 ## Folders
 
